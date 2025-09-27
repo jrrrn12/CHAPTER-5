@@ -1,12 +1,28 @@
-<x-layout>
-    <x-slot:heading>
-        Job Details
-    </x-slot:heading>
+@extends('layouts.app')
 
-    <div class="bg-white p-6 rounded-lg shadow">
-        <h2 class="text-2xl font-bold text-red-700">{{ $job->title }}</h2>
-        <p class="text-gray-700 mt-2">Employer: <strong>{{ $job->employer->name ?? '—' }}</strong></p>
-        <p class="mt-2">This job pays <span class="font-semibold">{{ $job->salary }}</span> per year.</p>
-        <a href="/jobs" class="text-red-600 hover:underline mt-4 inline-block">← Back to Jobs</a>
+@section('content')
+    <div class="bg-white p-6 rounded-lg shadow-sm">
+        <p class="text-sm text-gray-500">{{ $job->employer->name ?? '—' }}</p>
+        <h1 class="font-bold text-2xl mt-1">{{ $job->title }}</h1>
+
+        <p class="mt-4 text-gray-700">{{ $job->description }}</p>
+
+        <div class="mt-4">
+            <p class="text-sm">Salary: <strong>{{ number_format($job->salary) }}</strong></p>
+            <p class="text-sm text-gray-600">Location: {{ $job->location }}</p>
+        </div>
+
+        <div class="mt-4">
+            <h4 class="font-semibold text-gray-700">Tags</h4>
+            <div class="mt-2">
+                @forelse($job->tags as $tag)
+                    <span class="inline-block text-xs font-semibold mr-2 mb-1 px-2.5 py-0.5 rounded-full bg-gray-200">
+                        {{ $tag->name }}
+                    </span>
+                @empty
+                    <span class="text-xs text-gray-400">No tags</span>
+                @endforelse
+            </div>
+        </div>
     </div>
-</x-layout>
+@endsection

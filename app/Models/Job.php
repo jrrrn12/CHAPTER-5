@@ -9,12 +9,16 @@ class Job extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['title', 'salary', 'employer_id'];
     protected $table = 'job_listings';
-
-    protected $fillable = ['employer_id', 'title', 'salary'];
 
     public function employer()
     {
-        return $this->belongsTo(Employer::class);
+        return $this->belongsTo(\App\Models\Employer::class);
+    }
+
+    public function tags()
+    {
+        return $this->belongsToMany(\App\Models\Tag::class, 'job_tag', 'job_listing_id', 'tag_id');
     }
 }

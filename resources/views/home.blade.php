@@ -1,9 +1,8 @@
-<x-layout>
-    <x-slot:heading>
-        Home Page
-    </x-slot:heading>
+@extends('layouts.app')
 
-    <p class="text-gray-700 text-lg">
-        Welcome to our Job Board! Browse available opportunities and apply today.
-    </p>
-</x-layout>
+@section('title', 'Home Page')
+@section('heading', 'Welcome to Jaween Jobseek')
+
+@section('content')
+    <p class="text-gray-700">Find the best jobs tailored for you. Start browsing now!</p>
+@endsection
